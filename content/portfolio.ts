@@ -20,12 +20,11 @@ export const profile = {
 };
 
 export const skillGroups = [
-  { category: "Languages", skills: ["C", "C++", "Java", "C#", "PHP", "VB.NET", "JavaScript"] },
-  { category: "Web", skills: ["HTML", "CSS"] },
-  { category: "MERN stack", skills: ["MongoDB", "Express.js", "React.js", "Node.js"] },
-  { category: "Frameworks & tools", skills: ["ASP.NET", "JavaFX", "Maven", "XAMPP", "JDBC", "HikariCP", "JUnit", "Mockito"] },
-  { category: "Databases", skills: ["MySQL", "SQL Server", "MongoDB"] },
-  { category: "Core", skills: ["OOP", "RDBMS", "DBMS", "CRUD", "RBAC", "Application support", "Troubleshooting"] },
+  { category: "Languages", skills: ["C", "C++", "Java", "C#", "PHP", "VB.NET", "Python"] },
+  { category: "Web", skills: ["HTML", "CSS", "Bootstrap"] },
+  { category: "Frameworks & tools", skills: ["Flask", "SQLAlchemy", "ASP.NET", "JavaFX", "Maven", "XAMPP", "JDBC", "HikariCP", "JUnit", "Mockito"] },
+  { category: "Databases", skills: ["MySQL", "SQL Server", "SQLite"] },
+  { category: "Core", skills: ["OOP", "RDBMS", "DBMS", "CRUD Operations", "RBAC", "Application Support & Troubleshooting"] },
 ] as const;
 
 export const portrait = {
@@ -67,25 +66,39 @@ export const projects: readonly Project[] = [
     image: { src: "/images/projects/khetindia-cover-user.jpg", alt: "KhetIndia agriculture platform dashboard", width: 940, height: 560 },
     links: [
       { label: "Source", href: "https://github.com/Shivam1934/KhetIndia" },
-      { label: "Demo", href: "https://shivam1934.github.io/khetindia/" },
+    ],
+  },
+  {
+    id: "cafe-management",
+    name: "Cafe Management System",
+    category: "Desktop App · March 2026",
+    color: "yellow",
+    description: "Built a full-stack desktop application in Java 17 (JavaFX) to manage orders, billing, inventory, employee scheduling, and reporting. Designed a normalized MySQL schema of 15 tables and implemented the backend using JDBC, the DAO pattern, and HikariCP connection pooling. Developed a point-of-sale system with real-time cart updates, discounts and coupons, multi-method payments, and a customer loyalty points program. Implemented role-based access control (RBAC) and secure authentication with BCrypt password hashing.",
+    image: { src: "/images/projects/cafe-management-user.jfif", alt: "Cafe Management System dashboard", width: 940, height: 560 },
+    links: [
+      { label: "Source", href: "https://github.com/Shivam1934/CafeMgt" },
+    ],
+  },
+  {
+    id: "hotel-management",
+    name: "Hotel Management System",
+    category: "Web App",
+    color: "blue",
+    description: "Developed a full-stack web application for hotel booking and property management. Designed and maintained a relational database schema to support booking, guest, and payment data. Implemented secure user authentication and role-based dashboards for staff and administrators.",
+    image: { src: "/images/projects/hotel-management.webp", alt: "Hotel Management System booking interface", width: 954, height: 620 },
+    links: [
+      { label: "Source", href: "https://github.com/Shivam1934/HotelManagement" },
     ],
   },
 ];
 
 export const experience = [
   {
-    period: "November 2026 – Present",
-    title: "MERN Stack Developer Intern",
-    place: "Kombee Technologies",
-    detail: "Building full-stack applications, REST APIs, and responsive React interfaces backed by MongoDB.",
-    skills: ["MongoDB", "Express.js", "React", "Node.js"],
-  },
-  {
-    period: "Pursuing",
-    title: "M.Sc. IT (Integrated)",
-    place: "J.P. Dawar Institute of Information Science & Technology, Surat",
-    detail: "Final semester",
-    skills: ["Java", "ASP.NET"],
+    period: "Expected 2027",
+    title: "M.Sc. IT (Final Year)",
+    place: "Veer Narmad South Gujarat University (VNSGU), Surat",
+    detail: "Final year student",
+    skills: ["Java", "Python", "PHP", "ASP.NET"],
   },
   {
     period: "2025",
@@ -93,6 +106,13 @@ export const experience = [
     place: "J.P. Dawar Institute of Information Science & Technology, Surat",
     detail: "66.02%",
     skills: ["Java", "PHP", "MySQL", "ASP.NET"],
+  },
+  {
+    period: "2022",
+    title: "HSC (Commerce)",
+    place: "P.P. Savani Chaitanya Vidya Sankul, Abrama International School, Surat (CBSE)",
+    detail: "81.00%",
+    skills: [],
   },
   {
     period: "2020",
