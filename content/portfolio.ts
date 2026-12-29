@@ -36,28 +36,6 @@ export const portrait = {
 
 export const projects: readonly Project[] = [
   {
-    id: "cafe-management",
-    name: "Cafe Management System",
-    category: "Desktop App · March 2026",
-    color: "yellow",
-    description: "A Java 17 and JavaFX point-of-sale and operations app for orders, billing, inventory, employee scheduling and reporting, built with Maven. It uses a normalized 15-table MySQL database with JDBC, DAO and HikariCP, and includes live carts, discounts, coupons, multiple payment methods, loyalty points, RBAC, BCrypt authentication, and JUnit/Mockito tests.",
-    image: { src: "/images/projects/cafe-management-user.jfif", alt: "Cafe Management System dashboard", width: 940, height: 560 },
-    links: [
-      { label: "Source", href: "https://github.com/Shivam1934/CafeMgt" },
-    ],
-  },
-  {
-    id: "hotel-management",
-    name: "Hotel Management System",
-    category: "Web App",
-    color: "blue",
-    description: "An HTML, CSS, PHP and MySQL hotel booking and property-management app with relational booking, guest and payment data, secure authentication, and role-based staff and admin dashboards. CRUD booking and payment workflows automate reservations and reduced manual processing effort by 60%.",
-    image: { src: "/images/projects/hotel-management.webp", alt: "Hotel Management System booking interface", width: 954, height: 620 },
-    links: [
-      { label: "Source", href: "https://github.com/Shivam1934/HotelManagement" },
-    ],
-  },
-  {
     id: "khetindia",
     name: "KhetIndia – Digital Agriculture Platform",
     category: "Web App · Ongoing",
