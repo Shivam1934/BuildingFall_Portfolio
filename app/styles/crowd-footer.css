@@ -1,0 +1,153 @@
+/* ── Crowd Footer ──────────────────────────────────────────── */
+
+.crowd-footer {
+  width: 100%;
+  overflow-x: hidden;
+  margin-top: 0;
+}
+
+/* Ghost "Let's build something." watermark behind the crowd */
+.cf-bg-text {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: left;
+  padding: 0 clamp(16px, 4vw, 60px);
+  font-size: clamp(52px, 9vw, 140px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(23,49,62,0.32);
+  pointer-events: none;
+  user-select: none;
+  z-index: 7;
+  white-space: nowrap;
+}
+.cf-bg-text span {
+  color: transparent;
+}
+.cf-bg-text .cf-bg-accent {
+  -webkit-text-stroke: 1.5px rgba(23,49,62,0.42);
+}
+
+/* Keep the landing transparent so the tower's ground floor continues behind it. */
+.cf-scene {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  height: clamp(400px, 44vw, 560px);
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Canvases */
+.cf-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cf-canvas-rear  { z-index: 2; }
+.cf-canvas-front { z-index: 6; }
+
+/* Character — hidden until the falling character lands */
+.cf-character {
+  position: absolute;
+  bottom: 0;
+  left: 55%;
+  transform: translateX(-50%);
+  height: clamp(180px, 26vw, 360px);
+  max-height: 360px;
+  width: auto;
+  object-fit: contain;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.6s ease 0.3s;
+}
+.cf-character.cf-visible {
+  opacity: 1;
+}
+
+/* Pause button */
+.cf-pause {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  z-index: 6;
+  background: rgba(0,0,0,0.25);
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cf-pause:hover { background: rgba(0,0,0,0.45); }
+.cf-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Black caption strip */
+.cf-caption {
+  background: #203741b8;
+  color: #b5b5b5;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  padding: 12px 20px;
+  font-family: var(--font-instrument-sans, sans-serif);
+}
+
+/* Black info bar */
+.cf-bar {
+  background: #172d35bf;
+  color: #f8f7f4;
+  padding: 56px 0 32px;
+  font-family: var(--font-instrument-sans, sans-serif);
+}
+.cf-bar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+}
+.cf-col { display: flex; flex-direction: column; gap: 10px; }
+.cf-name { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; margin: 0; color: #f8f7f4; letter-spacing: -0.02em; text-wrap: balance; }
+.cf-role { font-size: 0.9rem; color: #b5b5b5; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; }
+.cf-label { font-size: 0.75rem; color: #b5b5b5; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 4px; }
+.cf-explore nav { display: flex; flex-direction: column; gap: 6px; }
+.cf-explore nav a, .cf-contact a { color: #f8f7f4; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+.cf-explore nav a:hover, .cf-contact a:hover { color: #b5b5b5; }
+.cf-contact a { word-break: break-all; }
+.cf-location { font-size: 0.85rem; color: #b5b5b5; margin: 0; }
+.cf-copy { font-size: 0.8rem; color: #b5b5b5; margin: 4px 0 0; }
+.cf-bar-bottom {
+  max-width: 1180px; margin: 40px auto 0;
+  padding: 24px clamp(20px, 5vw, 60px) 0;
+  border-top: 1px solid #222;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.9rem; color: #b5b5b5;
+}
+.cf-backtop { color: #f8f7f4; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.cf-backtop:hover { color: #b5b5b5; }
+
+/* ── Mobile ─────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .cf-scene { min-height: 280px; height: clamp(280px, 55vw, 380px); }
+  .cf-character { max-height: 420px; height: clamp(220px, 55vw, 420px); }
+  .cf-bar-inner { grid-template-columns: 1fr 1fr; }
+  .cf-identity { grid-column: 1; }
+  .cf-explore  { grid-column: 2; }
+  .cf-contact  { grid-column: 1 / -1; }
+  .cf-name { font-size: clamp(1.1rem, 6vw, 1.5rem); }
+}

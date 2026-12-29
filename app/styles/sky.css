@@ -1,0 +1,12 @@
+.sky-descent {
+  position: relative;
+}
+
+.sky-descent > section {
+  position: relative;
+}
+
+.footer,
+.footer > .wrap {
+  position: relative;
+}

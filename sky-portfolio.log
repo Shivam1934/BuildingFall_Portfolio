@@ -1,0 +1,16 @@
+⚠ Port 3000 is in use by an unknown process, using available port 3001 instead.
+▲ Next.js 16.5.0 (Turbopack)
+- Local:         http://127.0.0.1:3001
+- Network:       http://127.0.0.1:3001
+✓ Ready in 20.8s
+✓ Running next.config.ts took 56s
+⨯ Another next dev server is already running.
+
+- Local:        http://127.0.0.1:3000
+- PID:          19964
+- Dir:          d:\sky-portfolio-main\sky-portfolio-main
+- Log:          .next\dev\logs\next-development.log
+
+You can access the existing server at http://127.0.0.1:3000,
+or run taskkill /PID 19964 /F to stop it and start a new one.
+[?25h

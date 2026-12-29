@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 4800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#dce8e7"/>
+      <stop offset=".48" stop-color="#c5d5d4"/>
+      <stop offset="1" stop-color="#a9bfbd"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".2">
+      <stop stop-color="#94b8bd" stop-opacity=".42"/>
+      <stop offset=".22" stop-color="#d4e4e0" stop-opacity=".18"/>
+      <stop offset=".55" stop-color="#8daeb4" stop-opacity=".34"/>
+      <stop offset=".78" stop-color="#dce9e5" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#78999f" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="column" x2="1">
+      <stop stop-color="#506b72"/>
+      <stop offset=".24" stop-color="#d1dcda"/>
+      <stop offset=".54" stop-color="#aabdbb"/>
+      <stop offset=".8" stop-color="#e4e9e4"/>
+      <stop offset="1" stop-color="#6e8588"/>
+    </linearGradient>
+    <linearGradient id="slab" x2="0" y2="1">
+      <stop stop-color="#eef0e9"/>
+      <stop offset=".25" stop-color="#98aaa7"/>
+      <stop offset=".58" stop-color="#627a7d"/>
+      <stop offset="1" stop-color="#30484e"/>
+    </linearGradient>
+    <linearGradient id="interior" x2="0" y2="1">
+      <stop stop-color="#e3e7df"/>
+      <stop offset=".55" stop-color="#cbd5d0"/>
+      <stop offset="1" stop-color="#a9bab5"/>
+    </linearGradient>
+    <linearGradient id="lobby" x2="0" y2="1">
+      <stop stop-color="#d9e3dd"/>
+      <stop offset=".7" stop-color="#c3d0c8"/>
+      <stop offset="1" stop-color="#839997"/>
+    </linearGradient>
+    <pattern id="floor-grain" width="160" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 43.5H160" stroke="#718581" stroke-opacity=".15"/>
+      <path d="M32 0v44M112 0v44" stroke="#edf0e9" stroke-opacity=".13"/>
+    </pattern>
+    <pattern id="soft-reflection" width="420" height="960" patternUnits="userSpaceOnUse">
+      <path d="M14 0h46L260 960h-56z" fill="#fff" opacity=".1"/>
+      <path d="M322 0h19L520 960h-19z" fill="#fff" opacity=".08"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="4800" fill="url(#sky)"/>
+  <path d="M0 0h92v4800H0zM1508 0h92v4800h-92z" fill="#879b99" opacity=".22"/>
+  <path d="M36 0h29v4800H36zM1535 0h29v4800h-29z" fill="#f3f1e8" opacity=".24"/>
+
+  <!-- The room contents sit behind one continuous glazed facade. -->
+  <g fill="url(#interior)">
+    <path d="M80 0h1440v950H80z"/>
+    <path d="M80 960h1440v950H80z"/>
+    <path d="M80 1920h1440v950H80z"/>
+    <path d="M80 2880h1440v950H80z"/>
+    <path d="M80 3840h1440v960H80z" fill="url(#lobby)"/>
+  </g>
+
+  <!-- Top floor: developer office, workstation, monitor, shelving and chair. -->
+  <g opacity=".78">
+    <path d="M110 105h1380v660H110z" fill="#dbe2dc"/>
+    <path d="M116 130h500v600H116z" fill="#b9d1d0" opacity=".68"/>
+    <path d="M132 145h468v564H132z" fill="#d9e7e2" opacity=".54"/>
+    <path d="M365 145v564M132 420h468" fill="none" stroke="#839c9b" stroke-width="12" opacity=".52"/>
+    <path d="M650 570h738v30H650z" fill="#6f7772"/>
+    <path d="M690 600h22v126h-22zM1332 600h22v126h-22z" fill="#737c77"/>
+    <path d="M738 420h224v148H738z" rx="8" fill="#33474a"/>
+    <path d="M751 433h198v119H751z" fill="#7ea2a4"/>
+    <path d="M782 552h136v18H782z" fill="#596b6b"/>
+    <path d="M1000 500h174v70h-174z" fill="#8b9990"/>
+    <path d="M1015 516h142v38h-142z" fill="#c6d6d1"/>
+    <path d="M1178 500h72v70h-72z" fill="#a0ada4"/>
+    <path d="M1050 600h104v90h-104z" fill="#657a78"/>
+    <path d="M1064 600v-54h18v54M1122 600v-54h18v54" fill="#657a78"/>
+    <path d="M220 632h152v32H220zM240 664v72M352 664v72" fill="none" stroke="#78827a" stroke-width="12"/>
+    <path d="M266 625q8-106 76-128 67 22 75 128z" fill="#687e7b"/>
+    <path d="M282 625v78M399 625v78" fill="none" stroke="#536a69" stroke-width="12"/>
+    <path d="M1402 504h15v134h-15z" fill="#5b776b"/>
+    <path d="M1368 518q38-92 82-52-12 44-82 52M1376 560q-48-74-77-34 25 43 77 34M1380 590q37-82 72-40-18 40-72 40" fill="#78917f"/>
+  </g>
+
+  <!-- Meeting floor. -->
+  <g transform="translate(0 960)" opacity=".72">
+    <path d="M110 112h1380v655H110z" fill="#d3ddd7"/>
+    <path d="M168 194h1260v506H168z" fill="#cbd8d2" opacity=".55"/>
+    <path d="M240 370h1120v48H240z" fill="#75847e"/>
+    <path d="M290 418h28v128h-28zM1280 418h28v128h-28z" fill="#727e78"/>
+    <path d="M340 320h150v48H340zM1110 320h150v48h-150zM590 316h150v52H590zM860 316h150v52H860z" fill="#667a76"/>
+    <path d="M378 366v-76h18v76M1145 366v-76h18v76M628 366v-80h18v80M900 366v-80h18v80" fill="#667a76"/>
+    <path d="M180 190v500M1420 190v500" stroke="#93aaa4" stroke-width="14" opacity=".7"/>
+    <path d="M570 234h455v20H570zM570 264h330v14H570z" fill="#889992" opacity=".7"/>
+  </g>
+
+  <!-- Collaboration floor. -->
+  <g transform="translate(0 1920)" opacity=".75">
+    <path d="M110 112h1380v655H110z" fill="#d9e0d8"/>
+    <path d="M202 492h484v142H202z" rx="28" fill="#879b91"/>
+    <path d="M226 460h186v42H226zM438 460h220v42H438z" fill="#a6b6aa"/>
+    <path d="M246 632v46M642 632v46" stroke="#657971" stroke-width="14"/>
+    <path d="M760 470h360v34H760zM802 504h24v152h-24zM1054 504h24v152h-24z" fill="#7e8d83"/>
+    <path d="M900 420h88v48h-88z" fill="#becbc0"/>
+    <path d="M1224 552h184v26h-184zM1242 578v96M1390 578v96" fill="none" stroke="#71837a" stroke-width="12"/>
+    <path d="M1324 548h15V370h-15z" fill="#657b6f"/>
+    <path d="M1296 402q32-78 66-43-15 38-66 43M1302 438q-46-62-70-28 25 38 70 28M1302 471q36-66 65-32-14 35-65 32" fill="#79917d"/>
+    <path d="M210 206h410v16H210zM210 238h310v13H210z" fill="#8a9b91"/>
+  </g>
+
+  <!-- Creative workspace. -->
+  <g transform="translate(0 2880)" opacity=".72">
+    <path d="M110 112h1380v655H110z" fill="#d8dfd8"/>
+    <path d="M190 188h470v338H190z" fill="#c2d0c8"/>
+    <path d="M220 220h410v270H220z" fill="#e1e6dc"/>
+    <path d="M270 448l112-142 88 88 60-74 80 128z" fill="#91aaa0"/>
+    <path d="M750 522h572v30H750zM792 552h22v140h-22zM1252 552h22v140h-22z" fill="#75847c"/>
+    <path d="M820 422h192v92H820z" fill="#44595a"/>
+    <path d="M834 435h164v65H834z" fill="#a7c0ba"/>
+    <path d="M1058 476h156v44h-156z" fill="#b1bdb2"/>
+    <path d="M1424 516h14V334h-14z" fill="#65796d"/>
+    <path d="M1398 366q30-74 64-39-15 36-64 39M1400 405q-45-57-67-26 24 35 67 26M1400 439q34-62 61-29-12 34-61 29" fill="#829782"/>
+    <path d="M218 596h122v24H218zM238 620v64M320 620v64" fill="none" stroke="#88958a" stroke-width="10"/>
+  </g>
+
+  <!-- Ground floor lobby: continuous entrance, reception desk and planting. -->
+  <g transform="translate(0 3840)" opacity=".8">
+    <path d="M110 104h1380v650H110z" fill="#d9e1d9"/>
+    <path d="M490 148h620v522H490z" fill="#9bb6b6" opacity=".62"/>
+    <path d="M520 168h272v472H520zM808 168h272v472H808z" fill="#c5d9d4" opacity=".68"/>
+    <path d="M790 168v472M520 400h560M800 168v472" stroke="#718987" stroke-width="12" opacity=".74"/>
+    <path d="M610 500h382v110H610z" fill="#89988e"/>
+    <path d="M640 470h320v38H640z" fill="#647b76"/>
+    <path d="M674 612v42M928 612v42" stroke="#657870" stroke-width="12"/>
+    <path d="M220 564h18V370h-18zM182 406q43-94 86-47-17 44-86 47M186 456q-60-77-88-33 33 46 88 33M188 502q44-78 78-38-16 42-78 38" fill="#708b78"/>
+    <path d="M1330 570h18V364h-18zM1290 402q43-94 86-47-17 44-86 47M1294 452q-60-77-88-33 33 46 88 33M1296 498q44-78 78-38-16 42-78 38" fill="#708b78"/>
+    <path d="M100 698h1400v72H100z" fill="#8fa29a"/>
+    <path d="M120 722h1360" stroke="#e9ede5" stroke-width="8" opacity=".65"/>
+    <path d="M80 796h1440v164H80z" fill="#7c928c"/>
+    <path d="M80 796h1440v164H80z" fill="url(#floor-grain)" opacity=".7"/>
+  </g>
+
+  <!-- Repeated glazing, reflections and the aligned structural frame. -->
+  <path d="M82 0h1436v4800H82z" fill="url(#glass)" opacity=".62"/>
+  <path d="M82 0h1436v4800H82z" fill="url(#soft-reflection)" opacity=".68"/>
+  <path d="M82 0h1436v4800H82z" fill="none" stroke="#405a61" stroke-width="18" opacity=".55"/>
+  <path d="M154 0v4800M332 0v4800M510 0v4800M688 0v4800M866 0v4800M1044 0v4800M1222 0v4800M1400 0v4800"
+        fill="none" stroke="url(#column)" stroke-width="18" opacity=".78"/>
+  <path d="M92 936h1416v30H92zM92 1896h1416v30H92zM92 2856h1416v30H92zM92 3816h1416v30H92z"
+        fill="url(#slab)"/>
+  <path d="M92 966h1416v14H92zM92 1926h1416v14H92zM92 2886h1416v14H92zM92 3846h1416v14H92z"
+        fill="#f2f0e8" opacity=".62"/>
+  <path d="M100 0v4800M1500 0v4800" stroke="#edf0e9" stroke-width="8" opacity=".48"/>
+  <path d="M0 0h1600v4800H0z" fill="#edf1eb" opacity=".12"/>
+</svg>
