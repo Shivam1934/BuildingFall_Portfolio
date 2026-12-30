@@ -122,7 +122,7 @@
   gap: 32px;
 }
 .cf-col { display: flex; flex-direction: column; gap: 10px; }
-.cf-name { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; margin: 0; color: #f8f7f4; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.cf-name { font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; margin: 0; color: #f8f7f4; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
 .cf-role { font-size: 0.9rem; color: #b5b5b5; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; }
 .cf-label { font-size: 0.75rem; color: #b5b5b5; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 4px; }
 .cf-explore nav { display: flex; flex-direction: column; gap: 6px; }
@@ -144,20 +144,61 @@
 /* ── Mobile ─────────────────────────────────────────────────── */
 @media (max-width: 700px) {
   .cf-scene { min-height: 280px; height: clamp(280px, 55vw, 380px); }
-  .cf-character { max-height: 420px; height: clamp(220px, 55vw, 420px); }
-  .cf-bar-inner { grid-template-columns: 1fr 1fr; }
-  .cf-identity { grid-column: 1; }
-  .cf-explore  { grid-column: 2; }
-  .cf-contact  { grid-column: 1 / -1; }
-  .cf-name { font-size: clamp(1.1rem, 6vw, 1.5rem); }
-  .cf-bar-bottom { flex-wrap: wrap; gap: 8px 16px; }
+  .cf-character { max-height: 340px; height: clamp(180px, 46vw, 320px); }
+  /* Stack the footer so the full name gets the screen width and the landing
+     scene stays in view at the bottom of the page. */
+  .cf-bar { padding: 30px 0 20px; }
+  .cf-bar-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+  }
+  .cf-identity, .cf-explore, .cf-contact { grid-column: 1; }
+  .cf-col { gap: 6px; }
+  .cf-name { font-size: clamp(1.35rem, 6.4vw, 1.7rem); line-height: 1.12; }
+  .cf-role { font-size: 0.78rem; letter-spacing: 0.05em; }
+  .cf-label { margin-bottom: 2px; }
+  .cf-explore nav { flex-direction: row; flex-wrap: wrap; gap: 2px 22px; }
+  .cf-explore nav a { display: inline-flex; align-items: center; min-height: 34px; }
+  .cf-contact { gap: 2px; }
+  .cf-contact a { display: inline-flex; align-items: center; min-height: 32px; }
+  .cf-location { margin-top: 4px; }
+  .cf-copy { margin-top: 2px; }
+  .cf-bar-bottom {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 18px;
+    padding: 14px max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+    font-size: 0.82rem;
+  }
+  .cf-backtop { display: inline-flex; align-items: center; min-height: 36px; }
 }
 
 @media (pointer: coarse) {
+  .cf-bar { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
   .cf-pause {
     min-width: 44px;
     min-height: 44px;
     right: max(10px, env(safe-area-inset-right));
     bottom: max(10px, env(safe-area-inset-bottom));
   }
+}
+
+/* Short phones: compress the footer so the landing scene and character stay
+   on screen when the page is scrolled to the bottom. */
+@media (max-width: 700px) and (max-height: 720px) {
+  .cf-scene { min-height: 210px; height: clamp(210px, 44vw, 300px); }
+  .cf-character { max-height: 260px; height: clamp(150px, 40vw, 240px); }
+  .cf-caption { padding: 7px 16px; font-size: 0.72rem; }
+  .cf-bar { padding: 18px 0 14px; }
+  .cf-bar-inner { gap: 11px; }
+  .cf-col { gap: 3px; }
+  .cf-role { font-size: 0.72rem; }
+  .cf-explore nav a { min-height: 28px; }
+  .cf-contact { gap: 0; }
+  .cf-contact a { min-height: 28px; }
+  .cf-location { margin-top: 2px; font-size: 0.8rem; }
+  .cf-copy { font-size: 0.74rem; }
+  .cf-bar-bottom { margin-top: 10px; padding-top: 8px; }
+  .cf-backtop { min-height: 30px; }
 }

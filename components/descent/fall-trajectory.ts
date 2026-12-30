@@ -82,7 +82,14 @@ export function createFallTrajectory({
   const landingWidth = Math.min(mobile ? 148 : 240, viewportHeight * 0.46);
   const airScale = Math.min(0.68, airWidth / rect.width);
   const landingScale = Math.min(0.78, landingWidth / rect.width);
-  const impactAt = Math.max(1, documentHeight - viewportHeight - clamp(viewportHeight * 0.1, 58, 98));
+  const bottomImpactAt = Math.max(1, documentHeight - viewportHeight - clamp(viewportHeight * 0.1, 58, 98));
+  // On narrow screens the footer is taller than the viewport, so landing at the
+  // page bottom would happen while the landing zone is already scrolled out of
+  // view. Land as soon as the ground reaches the lower part of the screen instead.
+  const visibleFloorImpact = floorY - viewportHeight * 0.7;
+  const impactAt = mobile
+    ? Math.max(1, Math.min(bottomImpactAt, visibleFloorImpact))
+    : bottomImpactAt;
   const approachAt = Math.max(
     impactAt - clamp(viewportHeight * 0.32, 150, 295),
     Math.min((routeBounds?.end ?? 0) + 80, impactAt - 115),
