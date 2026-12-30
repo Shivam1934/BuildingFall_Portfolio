@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 0;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
@@ -22,7 +22,7 @@
   position: absolute;
   inset: 0 auto auto 0;
   display: block;
-  width: 100vw;
+  width: 100%;
   max-width: none;
   overflow: hidden;
 }
@@ -288,11 +288,18 @@ main[data-experience-flight] { z-index: 7; }
     height: clamp(1170px, 276vw, 1380px);
     min-height: clamp(1170px, 276vw, 1380px);
   }
-  .sky-descent > #experience .experience-stop,
-  .sky-descent > #experience .experience-stop:nth-child(even) { padding-inline: 0; }
   .sky-descent > #experience .experience-entry { width: min(100%, 390px); }
   .sky-descent > #experience .experience-detail { font-size: 13px; }
   .sky-descent > #experience .experience-skills { gap: 8px 14px; margin-top: 7px; }
+}
+
+/* Tablet widths: keep the experience map inside the section gutter instead of
+   bleeding to the viewport edges, so odd stops do not sit flush against them. */
+@media (min-width: 701px) and (max-width: 1080px) {
+  .sky-descent > #experience > .experience-map {
+    width: 100%;
+    margin-inline: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

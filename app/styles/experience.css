@@ -217,7 +217,7 @@
   .experience-stop:nth-child(even) {
     --waypoint-x: calc(100% - 23px);
     justify-content: start;
-    padding-inline: 0 var(--route-gap);
+    padding-inline: clamp(16px, 4.5vw, 24px) var(--route-gap);
   }
   .experience-map:not([data-flight-motion]) .experience-map-svg { visibility: hidden; }
   .experience-map:not([data-flight-motion])::before {

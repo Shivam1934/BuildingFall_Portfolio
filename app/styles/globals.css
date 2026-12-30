@@ -26,9 +26,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
+  overflow-x: clip;
   background: linear-gradient(180deg, #dce8e7 0%, #c1d0cc 42%, #a4b8b2 100%);
   color: var(--ink);
   font: 400 16px/1.5 "Instrument Sans", Arial, sans-serif;
@@ -73,7 +74,7 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
 .site-header {
   position: fixed;
   z-index: 8;
-  inset: clamp(16px, 2.8svh, 28px) auto auto 50%;
+  inset: max(clamp(16px, 2.8svh, 28px), env(safe-area-inset-top)) auto auto 50%;
   translate: -50%;
 }
 .site-nav {
@@ -484,6 +485,10 @@ section[id], footer[id] { scroll-margin-top: calc(var(--hero-top) + 8px); }
 @media (max-width: 420px) {
   .footer h2 { font-size: clamp(38px, 12.4vw, 58px); }
   .footer-socials { gap: 5px 14px; }
+  .site-header { left: 50%; max-width: calc(100vw - 16px); }
+  .site-nav { max-width: 100%; }
+  .site-nav a { padding-inline: 9px; font-size: 13px; }
+  .site-nav .nav-home { padding-inline: 8px; }
 }
 @media (max-height: 640px) {
   .hero { min-height: max(250px, calc(100svh - var(--hero-top))); }

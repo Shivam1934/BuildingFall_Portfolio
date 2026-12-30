@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./styles/globals.css";
 import "./styles/projects.css";
@@ -7,6 +7,12 @@ import "./styles/experience.css";
 import "./styles/fall.css";
 import "./styles/crowd-footer.css";
 import "./styles/building.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "Shivam Patel — MERN Stack Developer",
